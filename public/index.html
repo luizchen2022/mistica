@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM WhatsApp - Loja Brasil</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f3f4f6;
+            --gray: #6b7280;
+            --dark: #1f2937;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+        }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
+        .container{
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 28px;
+            font-weight: 600;
+            margin: 0;
+        }
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .tab-container {
+            display: flex;
+            flex-wrap: wrap;
+            background: var(--light);
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .tab-btn {
+            flex: 1;
+            min-width: 120px;
+            padding: 16px 10px;
+            border: none;
+            background: transparent;
+            color: var(--gray);
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .tab-btn:hover {
+            background: rgba(37, 99, 235, 0.1);
+            color: var(--primary);
+        }
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        .tab-content {
+            display: none;
+            padding: 25px 20px;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .section-title {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+        .btn-success:hover {
+            background: #059669;
+        }
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+        .btn-warning {
+            background: var(--warning);
+            color: white;
+        }
+        .btn-warning:hover {
+            background: #d97706;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            color: var(--gray);
+            margin-bottom: 6px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e5e7eb;
+            border-radius: var(--radius);
+            font-size: 15px;
+            transition: border 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .alert {
+            padding: 12px;
+            border-radius: var(--radius);
+            margin: 15px 0;
+            text-align: center;
+            font-size: 14px;
+        }
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        .alert-error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        .card {
+            background: var(--light);
+            border-radius: var(--radius);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+        th {
+            background: #f9fafb;
+            color: var(--gray);
+            font-weight: 600;
+        }
+        tr:hover {
+            background: #f9fafb;
+        }
+        .tag-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .tag-novo { background: #dbeafe; color: #1e40af; }
+        .tag-cliente { background: #dcfce7; color: #166534; }
+        .tag-vip { background: #fef3c7; color: #92400e; }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: var(--white);
+            padding: 15px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .stat-label {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 5px;
+        }
+        @media (max-width: 768px) {
+            .tab-btn { font-size: 13px; padding: 12px 8px; }
+            .header h1 { font-size: 22px; }
+            .tab-content { padding: 20px 15px; }
+            th, td { padding: 10px 8px; font-size: 12px; }
+            .btn { padding: 8px 12px; font-size: 13px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>Sistema CRM WhatsApp</h1>
+        <p>Gestão Completa de Clientes e Fidelidade</p>
+    </div>
+
+    <div class="tab-container">
+        <button class="tab-btn active" onclick="openTab('clientes')">
+            <i class="fas fa-users"></i> Clientes
+        </button>
+        <button class="tab-btn" onclick="openTab('consumo')">
+            <i class="fas fa-shopping-cart"></i> Consumo
+        </button>
+        <button class="tab-btn" onclick="openTab('agendado')">
+            <i class="fas fa-calendar-alt"></i> Agendado
+        </button>
+        <button class="tab-btn" onclick="openTab('mensagem')">
+            <i class="fas fa-paper-plane"></i> Mensagem
+        </button>
+    </div>
+
+    <div id="clientes" class="tab-content active">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number" id="totalClientes">0</div>
+                <div class="stat-label">Total Clientes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="totalVIP">0</div>
+                <div class="stat-label">Clientes VIP</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">
+                <i class="fas fa-list"></i> Lista de Clientes
+                <button class="btn btn-primary btn-small" onclick="loadClientes()">
+                    <i class="fas fa-sync-alt"></i> Atualizar
+                </button>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Telefone</th>
+                        <th>Nome</th>
+                        <th>Categoria</th>
+                        <th>Aniversário</th>
+                        <th>Total Gasto</th>
+                        <th>Pontos</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="listaClientes"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="consumo" class="tab-content">
+        <div class="card">
+            <div class="section-title"><i class="fas fa-plus-circle"></i> Registrar Compra</div>
+            <div class="form-group">
+                <label>Telefone do Cliente</label>
+                <input type="text" id="telCompra" placeholder="Ex: 5511999999999">
+            </div>
+            <div class="form-group">
+                <label>Valor da Compra (R$)</label>
+                <input type="number" id="valorCompra" step="0.01" min="0">
+            </div>
+            <button class="btn btn-success" onclick="registrarCompra()">
+                <i class="fas fa-check"></i> Salvar Compra
+            </button>
+            <div id="alertCompra"></div>
+        </div>
+
+        <div class="card">
+            <div class="section-title"><i class="fas fa-history"></i> Histórico de Consumo</div>
+            <input type="text" id="telBuscaConsumo" placeholder="Digite o telefone">
+            <button class="btn btn-primary btn-small" onclick="loadConsumo()">
+                <i class="fas fa-search"></i> Buscar
+            </button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Telefone</th>
+                        <th>Valor</th>
+                        <th>Pontos</th>
+                        <th>Data</th>
+                    </tr>
+                </thead>
+                <tbody id="listaConsumo"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="agendado" class="tab-content">
+        <div class="card">
+            <div class="section-title"><i class="fas fa-clock"></i> Agendar Envio de Promoções</div>
+            <div class="form-group">
+                <label>Grupo de Clientes</label>
+                <select id="tagAgendado">
+                    <option value="NOVO">NOVO - Novos</option>
+                    <option value="CLIENTE">CLIENTE - Frequentes</option>
+                    <option value="VIP">VIP - Especiais</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Mensagem da Promoção</label>
+                <textarea id="msgAgendado"></textarea>
+            </div>
+            <div class="form-group">
+                <label>Hora do Envio</label>
+                <input type="time" id="horaAgendado">
+            </div>
+            <button class="btn btn-primary" onclick="agendarEnvio()">
+                <i class="fas fa-calendar-plus"></i> Agendar
+            </button>
+        </div>
+    </div>
+
+    <div id="mensagem" class="tab-content">
+        <div class="card">
+            <div class="section-title"><i class="fas fa-envelope"></i> Enviar Mensagem Manual</div>
+            <div class="form-group">
+                <label>Telefone</label>
+                <input type="text" id="telMsg">
+            </div>
+            <div class="form-group">
+                <label>Mensagem</label>
+                <textarea id="textoMsg"></textarea>
+            </div>
+            <button class="btn btn-warning" onclick="enviarMensagem()">
+                <i class="fas fa-paper-plane"></i> Enviar
+            </button>
+            <div id="alertMsg"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function openTab(tabName) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(tabName).classList.add('active');
+    event.currentTarget.classList.add('active');
+}
+
+async function loadClientes() {
+    let res = await fetch('/api/customers');
+    let lista = await res.json();
+    document.getElementById('totalClientes').textContent = lista.length;
+    document.getElementById('totalVIP').textContent = lista.filter(c => c.tag === 'VIP').length;
+    let html = '';
+    lista.forEach(c => {
+        let tagClass = c.tag === 'NOVO' ? 'tag-novo' : c.tag === 'CLIENTE' ? 'tag-cliente' : 'tag-vip';
+        html += `<tr>
+            <td>${c.phone}</td>
+            <td>${c.name || 'Cliente'}</td>
+            <td><span class="tag-badge ${tagClass}">${c.tag}</span></td>
+            <td>${c.birthday || '-'}</td>
+            <td>R$ ${parseFloat(c.total_spent).toFixed(2)}</td>
+            <td>${c.points}</td>
+            <td><button class="btn btn-primary btn-small" onclick="editarCliente('${c.phone}','${c.tag}','${c.birthday || ''}')">Editar</button></td>
+        </tr>`;
+    });
+    document.getElementById('listaClientes').innerHTML = html;
+}
+
+async function editarCliente(phone, tag, birthday) {
+    let newTag = prompt("Categoria (NOVO/CLIENTE/VIP):", tag);
+    let newBday = prompt("Aniversário (YYYY-MM-DD):", birthday);
+    if (!newTag || !['NOVO','CLIENTE','VIP'].includes(newTag)) { alert("Categoria inválida!"); return; }
+    if (newBday && !/^\d{4}-\d{2}-\d{2}$/.test(newBday)) { alert("Data inválida!"); return; }
+    await fetch('/api/updateCustomer', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone, tag: newTag, birthday: newBday })
+    });
+    loadClientes();
+}
+
+async function registrarCompra() {
+    let tel = document.getElementById('telCompra').value;
+    let valor = parseFloat(document.getElementById('valorCompra').value);
+    let res = await fetch('/api/addConsumption', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: tel, amount: valor })
+    });
+    let data = await res.json();
+    document.getElementById('alertCompra').innerHTML = data.ok ?
+        `<div class="alert alert-success">Compra registrada!</div>` :
+        `<div class="alert alert-error">Erro!</div>`;
+    loadClientes();
+}
+
+async function loadConsumo() {
+    let tel = document.getElementById('telBuscaConsumo').value;
+    let res = await fetch(`/api/consumption/${tel}`);
+    let lista = await res.json();
+    let html = '';
+    lista.forEach(item => {
+        html += `<tr>
+            <td>${item.phone}</td>
+            <td>R$ ${parseFloat(item.amount).toFixed(2)}</td>
+            <td>${item.points_added}</td>
+            <td>${item.consume_time}</td>
+        </tr>`;
+    });
+    document.getElementById('listaConsumo').innerHTML = html;
+}
+
+async function agendarEnvio() {
+    let tag = document.getElementById('tagAgendado').value;
+    let msg = document.getElementById('msgAgendado').value;
+    let hora = document.getElementById('horaAgendado').value;
+    await fetch('/api/addSchedule', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tag, msg, time: hora })
+    });
+    alert("Agendado com sucesso!");
+}
+
+async function enviarMensagem() {
+    let tel = document.getElementById('telMsg').value;
+    let msg = document.getElementById('textoMsg').value;
+    await fetch('/api/sendMsg', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: tel, msg })
+    });
+    document.getElementById('alertMsg').innerHTML = `<div class="alert alert-success">Enviado!</div>`;
+}
+
+window.onload = loadClientes;
+</script>
+</body>
+</html>

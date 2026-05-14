@@ -1,0 +1,17 @@
+{
+  "name": "whatsapp-crm-brasil",
+  "version": "2.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "express": "^4.18.2",
+    "sqlite3": "^5.1.6",
+    "whatsapp-web.js": "^1.23.0",
+    "qrcode-terminal": "^0.12.0",
+    "moment": "^2.30.1",
+    "cors": "^2.8.5",
+    "node-schedule": "^2.1.1"
+  },
+  "scripts": {
+    "start": "node index.js"
+  }
+}
